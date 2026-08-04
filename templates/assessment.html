@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Assessment | LogicLens AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <h1>LogicLens <span>AI</span></h1>
+    </div>
+    <div class="nav-right">
+      <div class="timer-box" id="timerBox">10:00</div>
+    </div>
+  </nav>
+
+  <div class="assessment-page">
+    <div class="glass-card assessment-card">
+
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">Question 1 of {{ questions|length }}</span>
+      </div>
+
+      <div id="questionContainer">
+        {% for q in questions %}
+        <div class="question-slide {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}" data-qid="{{ q.id }}">
+          <h3>Question {{ loop.index }}</h3>
+          <p class="question-text">{{ q.question_text }}</p>
+          <textarea
+            class="answer-box"
+            data-qid="{{ q.id }}"
+            placeholder="Explain your reasoning step by step..."
+            rows="8"></textarea>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="nav-buttons">
+        <button id="prevBtn" class="btn-ghost" disabled>Previous</button>
+        <button id="nextBtn" class="btn-primary">Next</button>
+        <button id="submitBtn" class="btn-primary" style="display:none;">Submit Assessment</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p>AI is evaluating your reasoning...</p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

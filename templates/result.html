@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Result | LogicLens AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <h1>LogicLens <span>AI</span></h1>
+    </div>
+    <div class="nav-right">
+      <a href="{{ url_for('home') }}" class="btn-ghost">Home</a>
+    </div>
+  </nav>
+
+  <div class="result-page">
+    <div class="glass-card result-card">
+      <div class="success-banner">
+        ✅ Assessment Completed Successfully
+      </div>
+
+      <h2>Your Results</h2>
+
+      <div class="overall-score-box">
+        <span class="overall-score-number">{{ result.overall_score }}</span>
+        <span class="overall-score-label">/ 10 Overall Score</span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="scoreChart"></canvas>
+      </div>
+
+      <div class="score-breakdown">
+        <div class="score-item">
+          <span>Logical Thinking</span>
+          <div class="score-bar"><div class="score-bar-fill" style="width: {{ result.logical_score * 10 }}%"></div></div>
+          <span class="score-value">{{ result.logical_score }}/10</span>
+        </div>
+        <div class="score-item">
+          <span>Problem Solving</span>
+          <div class="score-bar"><div class="score-bar-fill" style="width: {{ result.problem_solving_score * 10 }}%"></div></div>
+          <span class="score-value">{{ result.problem_solving_score }}/10</span>
+        </div>
+        <div class="score-item">
+          <span>Communication</span>
+          <div class="score-bar"><div class="score-bar-fill" style="width: {{ result.communication_score * 10 }}%"></div></div>
+          <span class="score-value">{{ result.communication_score }}/10</span>
+        </div>
+        <div class="score-item">
+          <span>Creativity</span>
+          <div class="score-bar"><div class="score-bar-fill" style="width: {{ result.creativity_score * 10 }}%"></div></div>
+          <span class="score-value">{{ result.creativity_score }}/10</span>
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <h3>AI Feedback</h3>
+        <p>{{ result.feedback }}</p>
+      </div>
+
+      <a href="{{ url_for('home') }}" class="btn-primary">Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('scoreChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Logical Thinking', 'Problem Solving', 'Communication', 'Creativity'],
+        datasets: [{
+          label: 'Your Score',
+          data: [
+            {{ result.logical_score }},
+            {{ result.problem_solving_score }},
+            {{ result.communication_score }},
+            {{ result.creativity_score }}
+          ],
+          backgroundColor: 'rgba(124, 108, 255, 0.25)',
+          borderColor: 'rgba(124, 108, 255, 1)',
+          borderWidth: 2,
+          pointBackgroundColor: 'rgba(124, 108, 255, 1)'
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            angleLines: { color: 'rgba(255,255,255,0.15)' },
+            grid: { color: 'rgba(255,255,255,0.15)' },
+            pointLabels: { color: '#e8e8f0', font: { size: 12 } },
+            ticks: { display: false, stepSize: 2 },
+            suggestedMin: 0,
+            suggestedMax: 10
+          }
+        },
+        plugins: {
+          legend: { labels: { color: '#e8e8f0' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

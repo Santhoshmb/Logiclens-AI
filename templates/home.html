@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home | LogicLens AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <h1>LogicLens <span>AI</span></h1>
+    </div>
+    <div class="nav-right">
+      <span class="welcome-text">Hi, {{ user_name }}</span>
+      <a href="{{ url_for('logout') }}" class="btn-ghost">Logout</a>
+    </div>
+  </nav>
+
+  <div class="home-hero">
+    <div class="glass-card hero-card">
+      <h2>Think Beyond the Answer.</h2>
+      <p class="hero-text">
+        LogicLens AI evaluates <strong>how you think</strong> — your logic, reasoning,
+        problem-solving approach and creativity — not just whether your final answer
+        is correct. Anyone can generate a correct answer with AI tools today.
+        What matters is the quality of your reasoning process.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🧠</span>
+          <p>Logical Thinking</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🧩</span>
+          <p>Problem Solving</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💬</span>
+          <p>Communication</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💡</span>
+          <p>Creativity</p>
+        </div>
+      </div>
+
+      <a href="{{ url_for('assessment') }}" class="btn-primary btn-large">Start Assessment</a>
+      <p class="hero-note">5 questions · 10 minutes · Instant AI feedback</p>
+    </div>
+  </div>
+</body>
+</html>
