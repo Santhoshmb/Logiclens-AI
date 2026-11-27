@@ -557,7 +557,8 @@ def result(result_id):
 # --------------------------------------------------------------------------
 # MAIN
 # --------------------------------------------------------------------------
+os.makedirs(os.path.join(os.path.dirname(__file__), "database"), exist_ok=True)
+init_db()
+
 if __name__ == "__main__":
-    os.makedirs(os.path.join(os.path.dirname(__file__), "database"), exist_ok=True)
-    init_db()
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5000, use_reloader=False)
