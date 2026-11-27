@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (data.success) {
           window.location.href = `/result/${data.result_id}`;
         } else {
-          alert("Something went wrong. Please try again.");
+          alert(data.error || "Something went wrong. Please try again.");
           loadingOverlay.style.display = "none";
         }
       })

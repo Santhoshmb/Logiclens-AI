@@ -10,7 +10,7 @@ Most tools check if an answer is right or wrong. LogicLens AI analyzes the candi
 
 - 🔐 Simple registration & login (password hashing, session-based auth)
 - 🏠 Clean landing page explaining the platform
-- 📝 5 logical reasoning questions, shown one at a time
+- 📝 5 random reasoning questions per attempt, drawn from a larger bank and shown one at a time
 - ⏱️ 10-minute timer with auto-submit when time runs out
 - ⬅️➡️ Previous / Next navigation with progress bar
 - 🤖 AI evaluation across 4 dimensions: Logical Thinking, Problem Solving, Communication, Creativity
@@ -26,7 +26,7 @@ Most tools check if an answer is right or wrong. LogicLens AI analyzes the candi
 | Backend    | Python, Flask            |
 | Frontend   | HTML5, CSS3, JavaScript  |
 | Database   | SQLite                   |
-| AI         | Gemini API                |
+| AI         | Gemini API (`gemini-3.8-flash`) |
 | Charts     | Chart.js                  |
 
 ---
@@ -71,12 +71,12 @@ Full definitions in `database/schema.sql`.
    pip install -r requirements.txt
    ```
 
-2. **Set your Gemini API key** (get one free at [aistudio.google.com](https://aistudio.google.com/app/apikey)):
-   ```bash
-   export GEMINI_API_KEY="your_key_here"      # Mac/Linux
-   set GEMINI_API_KEY=your_key_here           # Windows (cmd)
+2. **Add your Gemini API key** (get one free at [aistudio.google.com](https://aistudio.google.com/app/apikey)).
+   Create a file named `.env` in the project folder (next to `app.py`) with this one line:
    ```
-   > If you skip this step, the app still runs fully — it just returns placeholder scores instead of real AI evaluation, so you can demo the flow without a key.
+   GEMINI_API_KEY=your_key_here
+   ```
+   Scoring calls `gemini-3.8-flash`. Without this key, submitting an assessment shows an error instead of saving a fake 7/10.
 
 3. **Run the app:**
    ```bash
@@ -95,7 +95,7 @@ Full definitions in `database/schema.sql`.
 
 1. User registers / logs in.
 2. From the home page, they click **Start Assessment**.
-3. They answer 5 reasoning questions (logic puzzles, decision-making scenarios, pattern recognition) within a 10-minute window.
+3. They answer 5 reasoning questions drawn at random from the question bank (logic puzzles, decision-making scenarios, pattern recognition) within a 10-minute window. Starting again picks a new set.
 4. On submit, all Q&A pairs are sent to the Gemini API with a prompt instructing it to score the *reasoning process*, not just correctness.
 5. Scores + written feedback are saved to SQLite and shown on the results page with a radar chart.
 

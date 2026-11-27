@@ -1,0 +1,28 @@
+"""Open-ended reasoning questions. Each attempt draws a random subset."""
+
+QUESTION_BANK = [
+    "A farmer has to cross a river with a fox, a chicken, and a bag of grain. The boat can only carry the farmer and one item at a time. If left alone together, the fox will eat the chicken, and the chicken will eat the grain. How should the farmer cross the river safely? Explain your reasoning step by step.",
+    "You have 8 identical-looking balls. One of them is slightly heavier than the rest. Using a balance scale only twice, how would you find the heavier ball? Explain your approach.",
+    "A company's sales dropped 30% after they increased prices by 10%. As a decision maker, how would you analyze whether the price increase was the right move, and what would you investigate next?",
+    "You are given a sequence: 2, 6, 12, 20, 30, ? What is the next number, and what pattern or rule did you use to figure it out?",
+    "Your team has two options: Option A is guaranteed to save $10,000 but is slow to implement. Option B could save $25,000 but has a 40% chance of failing completely. Which would you choose and why? Explain your reasoning and any assumptions you made.",
+    "A clinic can book 3 doctors and 20 patients tomorrow. Each patient needs exactly one doctor, and no doctor should see more than 8 patients. Two patients insist on the same doctor, and one doctor is only available for the morning. How would you build the schedule, and what would you do if it cannot fit?",
+    "You are given the sequence 3, 4, 6, 9, 13, 18, ? What comes next, and what rule did you use? Mention one other rule someone might mistakenly apply.",
+    "A shop's daily visitors were 40, 42, 39, 70, 41. What can you reasonably conclude, and what would you refuse to conclude without more information?",
+    "Three teammates must finish a demo in 10 days. One person is strong at design, one at coding, and one at writing. The coder is away for the first 3 days. How would you split the work, and which risk would you watch first?",
+    "A login page fails only for users in one city, while everyone else can sign in. List the checks you would run, in order, and say what each check would tell you.",
+    "You can fund only one project: fixing a bug that affects 5% of users every day, building a feature requested by your largest customer, or reducing cloud cost by 15%. Which would you choose, and what information would change your mind?",
+    "Four friends — Ava, Ben, Cho, and Dev — sit in a row. Ava is not at either end. Ben sits somewhere to the left of Cho. Dev is not next to Ava. Give one valid seating order and explain how you used each clue.",
+    "A support ticket says the new report is 'wrong.' The numbers match the database, but the customer expected last month's totals. How would you tell a data bug apart from a misunderstanding, and what would you reply first?",
+    "A warehouse has 100 items. A count finds 97. Shipping records show 4 items left yesterday, and receiving records show 2 arrived this morning. Walk through how you would find the mismatch instead of guessing where the items went.",
+    "You have two job candidates. One has more years of experience but vague answers. The other has less experience but explains tradeoffs clearly. Who would you move forward, and what assumption are you making about the role?",
+    "A product change increased sign-ups by 20% and also increased refunds by 20%. Did the change help? Explain how you would judge it, including what 'help' means in your analysis.",
+    "A meeting must include a designer, an engineer, and a manager. The designer is free 1–3, the engineer is free 2–5, and the manager is free 3–4. When can they all meet, and what would you do if the overlap were only 15 minutes?",
+    "An online store shows 'Only 2 left' on an item, but the warehouse system shows 30. Customers are angry about cancelled orders. How would you decide which system to trust first, and how would you stop more bad orders today?",
+    "A statement says: 'Every student who passed the logic test studied at night, so studying at night causes students to pass.' What is weak about that conclusion, and what extra evidence would you ask for?",
+    "You need to estimate how many meals a campus cafeteria serves on a weekday, without looking up the official number. Describe the method you would use and where your estimate could be badly wrong.",
+    "A team keeps missing deadlines. Standup notes show tasks stay 'almost done' for several days. What are two different causes that could fit, and what question would you ask to tell them apart?",
+    "You are designing a 4-digit door code for a shared lab. People want it to be easy to remember, and security wants it to be hard to guess. Propose one approach and explain the tradeoff you accepted.",
+    "A bus route is late every Monday morning but on time the rest of the week. Give two plausible causes and the first observation you would collect to test each one.",
+    "A writer, an editor, and a reviewer must all touch a 6-page brief. The reviewer will not start until the editor finishes, and the editor needs the writer's draft. The brief is due in 3 days. How would you plan the handoff, and where would you leave buffer time?",
+]
